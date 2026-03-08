@@ -1,0 +1,235 @@
+/* Neuro Link GUI – Dashboard Styles */
+
+#nlg-root {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+    max-width: 1400px;
+    margin-top: 10px;
+}
+
+/* ── Header ── */
+.nlg-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #2271b1;
+}
+.nlg-header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #1d2327;
+}
+.nlg-header .nlg-badge {
+    background: #2271b1;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* ── Tabs ── */
+.nlg-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 24px;
+}
+.nlg-tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background: none;
+    font-size: 14px;
+    color: #646970;
+    transition: color 0.15s;
+}
+.nlg-tab:hover { color: #2271b1; }
+.nlg-tab.active {
+    background: #fff;
+    border-color: #ddd;
+    color: #2271b1;
+    font-weight: 600;
+    margin-bottom: -1px;
+}
+
+/* ── Stats bar ── */
+.nlg-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.nlg-stat-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 14px 20px;
+    min-width: 130px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.nlg-stat-card .nlg-stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2271b1;
+    line-height: 1;
+}
+.nlg-stat-card .nlg-stat-label {
+    font-size: 12px;
+    color: #646970;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+.nlg-stat-card.warn .nlg-stat-val  { color: #dba617; }
+.nlg-stat-card.error .nlg-stat-val { color: #cc1818; }
+.nlg-stat-card.ok .nlg-stat-val    { color: #00a32a; }
+
+/* ── Toolbar ── */
+.nlg-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+.nlg-toolbar select,
+.nlg-toolbar input[type=text] {
+    padding: 6px 10px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 13px;
+}
+.nlg-toolbar .nlg-btn {
+    padding: 6px 14px;
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.15s;
+}
+.nlg-toolbar .nlg-btn:hover { background: #135e96; }
+.nlg-toolbar .nlg-btn.secondary {
+    background: #f0f0f1;
+    color: #2c3338;
+    border: 1px solid #8c8f94;
+}
+.nlg-toolbar .nlg-btn.secondary:hover { background: #dcdcde; }
+
+/* ── Tables ── */
+.nlg-table-wrap { overflow-x: auto; }
+.nlg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.nlg-table th {
+    background: #f6f7f7;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: #1d2327;
+    border-bottom: 1px solid #e0e0e0;
+    white-space: nowrap;
+}
+.nlg-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #f0f0f1;
+    vertical-align: middle;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nlg-table tr:last-child td { border-bottom: none; }
+.nlg-table tr:hover td { background: #f9f9f9; }
+
+/* ── Status badges ── */
+.nlg-status {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+}
+.nlg-status.pending     { background: #eaf4ff; color: #2271b1; }
+.nlg-status.leased      { background: #fff8e5; color: #b56500; }
+.nlg-status.running     { background: #edfaef; color: #00a32a; }
+.nlg-status.completed   { background: #e7f5e8; color: #007017; }
+.nlg-status.failed      { background: #fbeaea; color: #cc1818; }
+.nlg-status.dead_letter { background: #fce8e8; color: #8a0000; }
+.nlg-status.cancelled   { background: #f0f0f1; color: #646970; }
+.nlg-status.closed      { background: #e7f5e8; color: #007017; }
+.nlg-status.open        { background: #fbeaea; color: #cc1818; }
+.nlg-status.half_open   { background: #fff8e5; color: #b56500; }
+
+/* ── Action buttons ── */
+.nlg-action-btn {
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid #8c8f94;
+    background: #f0f0f1;
+    color: #2c3338;
+    margin-right: 4px;
+    transition: background 0.1s;
+}
+.nlg-action-btn:hover { background: #dcdcde; }
+.nlg-action-btn.danger { border-color: #cc1818; color: #cc1818; }
+.nlg-action-btn.danger:hover { background: #fbeaea; }
+
+/* ── Web Fetch ── */
+.nlg-fetch-form {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    max-width: 800px;
+}
+.nlg-fetch-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #1d2327;
+}
+.nlg-fetch-form input[type=url],
+.nlg-fetch-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+}
+.nlg-fetch-form textarea { height: 80px; resize: vertical; }
+.nlg-fetch-result {
+    margin-top: 16px;
+    background: #f6f7f7;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 14px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* ── Loading / empty states ── */
+.nlg-loading { color: #646970; font-style: italic; padding: 20px 0; }
+.nlg-empty   { color: #646970; padding: 20px 0; }
+.nlg-error   { color: #cc1818; padding: 10px; background: #fbeaea; border-radius: 4px; margin-bottom: 12px; }
